@@ -3,6 +3,8 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server build for Node hosting (cPanel / LiteSpeed on Yegara).
+  output: 'standalone',
   trailingSlash: false,
   typescript: {
     ignoreBuildErrors: true,
@@ -32,7 +34,11 @@ const nextConfig = {
   },
   async rewrites() {
     const apiBase = process.env.API_BASE_URL ?? 'http://localhost:5000'
-    return [{ source: '/api/:path*', destination: `${apiBase}/api/:path*` }]
+    // Local-disk uploads are stored as /assets/... and served by the backend.
+    return [
+      { source: '/api/:path*', destination: `${apiBase}/api/:path*` },
+      { source: '/assets/:path*', destination: `${apiBase}/assets/:path*` },
+    ]
   },
 }
 
