@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { Reveal } from '@/components/common/Reveal'
 import { Check, X } from 'lucide-react'
 import type { Tour } from '../types/tour.types'
+import Image from 'next/image'
 
 export function TourInclusions({ t: baset }: { t: Tour }) {
   const t = useToursCopy('tour.tours', baset)
@@ -27,6 +28,10 @@ export function TourInclusions({ t: baset }: { t: Tour }) {
               </li>
             ))}
           </ul>
+          {t.crewPhoto && (
+            <Image src={t.crewPhoto.src} alt={t.crewPhoto.alt} width={2560} height={1920}
+              sizes="(min-width: 1024px) 50vw, 100vw" className="mt-8 h-auto w-full" />
+          )}
         </Reveal>
 
         <Reveal delay={120}>

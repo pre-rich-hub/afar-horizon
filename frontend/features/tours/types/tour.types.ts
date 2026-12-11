@@ -14,6 +14,8 @@ export type Tour = {
   title: string
   image: string
   imageAlt?: string
+  itineraryPhoto?: { src: string; alt: string }
+  crewPhoto?: { src: string; alt: string }
   days: string
   nights: number
   style: string

@@ -716,7 +716,15 @@ export const simienTours: Tour[] = [
     "slug": "ras-dashen-expedition",
     "title": "Ras Dashen Expedition",
     "collection": "simien",
-    "image": "https://res.cloudinary.com/xsrr0wfh/image/upload/v1791816478/Ras_Dashen_Expedition.png",
+    "image": "https://res.cloudinary.com/xsrr0wfh/image/upload/v1796967131/01-summit-banner.jpg",
+    "itineraryPhoto": {
+      "src": "https://res.cloudinary.com/xsrr0wfh/image/upload/v1796967133/03-trek-section.jpg",
+      "alt": "A trekker raises their arms above a mountain valley"
+    },
+    "crewPhoto": {
+      "src": "https://res.cloudinary.com/xsrr0wfh/image/upload/v1796967139/02-crew-section.jpg",
+      "alt": "The trekking group gathered outdoors in the Simien Mountains"
+    },
     "imageAlt": "Hikers gathered on a rocky mountain summit under a blue sky",
     "days": "9 Days",
     "nights": 8,
