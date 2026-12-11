@@ -9,7 +9,6 @@ import { expeditionConditionsNote } from '../data/tour.data'
 import type { Tour } from '../types/tour.types'
 import { formatDuration, getStartEnd } from '../utils/tour.utils'
 import Link from '@/components/common/SiteLink'
-import Image from 'next/image'
 
 export function TourOverview({ t: baset, placeLinks = {} }: { t: Tour; placeLinks?: Record<string, string> }) {
   const duration = useDuration()
@@ -103,10 +102,6 @@ export function TourOverview({ t: baset, placeLinks = {} }: { t: Tour; placeLink
               {tr('exactTimingsCampLocationsAndAccessAre')}</p>
           </Reveal>
 
-          {t.itineraryPhoto && (
-            <Image src={t.itineraryPhoto.src} alt={t.itineraryPhoto.alt} width={2560} height={1920}
-              sizes="(min-width: 1024px) 60vw, 100vw" className="mb-10 h-auto w-full" />
-          )}
           <ol className="relative border-l border-border pl-8 sm:pl-12">
             {t.itinerary.map((step, i) => (
               <Reveal
